@@ -99,6 +99,7 @@
       <a href="#architecture">Architecture</a>
       <a href="#security">Security</a>
       <a href="#development">Development</a>
+      <a href="#documentation">Documentation</a>
     </nav>
   </div>
 </header>
@@ -137,7 +138,7 @@
         <article class="card">
           <span class="tag partial">Experimental</span>
           <h3>Android screen capture</h3>
-          <p class="muted">The current capture component reports capture state and frame metadata. It does not yet interpret chart images or identify candlesticks and chart patterns.</p>
+          <p class="muted">The Android capture component reports capture state and frame metadata, but does not forward pixels. A separate, consent-gated backend Gemini chart-crop adapter is implemented; it is not connected to Android and has not been live-tested or validated against labelled chart outcomes.</p>
         </article>
       </div>
     </div>
@@ -155,7 +156,7 @@
         <div class="status-row"><div><strong>Python–Android communication bridge</strong><small>Integration foundation exists; race conditions and device behavior need verification.</small></div><span class="state partial">Needs verification</span></div>
         <div class="status-row"><div><strong>Android screen capture</strong><small>Capture state and frame metadata are handled; chart-image interpretation is not implemented.</small></div><span class="state partial">Experimental</span></div>
         <div class="status-row"><div><strong>30-second ExpertOption direction analysis</strong><small>No verified UP / DOWN / SIDEWAYS prediction engine is currently established.</small></div><span class="state todo">Not implemented</span></div>
-        <div class="status-row"><div><strong>Chart computer vision</strong><small>Candlestick, pattern, and visible-indicator recognition from captured frames remains future work.</small></div><span class="state todo">Not implemented</span></div>
+        <div class="status-row"><div><strong>Chart computer vision</strong><small>A backend-only Gemini chart-crop adapter returns bounded visual observations; Android frame forwarding and validation against labelled chart outcomes are not implemented.</small></div><span class="state partial">Prototype; unvalidated</span></div>
         <div class="status-row"><div><strong>Calibrated confidence and accuracy</strong><small>Requires historical datasets, defined outcome rules, and out-of-sample validation.</small></div><span class="state todo">Not verified</span></div>
         <div class="status-row"><div><strong>Firebase, dashboard, and notifications</strong><small>These are not confirmed as complete in the current project status.</small></div><span class="state todo">Not complete</span></div>
         <div class="status-row"><div><strong>Automatic trading / order execution</strong><small>Intentionally excluded. EO2 is signal-only and does not place BUY or SELL orders.</small></div><span class="state done">Out of scope</span></div>
@@ -170,7 +171,7 @@
         <article class="card"><h3>1. Data source</h3><p class="muted">Read-only market feed. Verify asset identity, timestamps, candle completeness, and source availability before analysis.</p></article>
         <article class="card"><h3>2. Analysis service</h3><p class="muted">Python services for validated data, indicators, and future signal evaluation. Missing or conflicting evidence must not be guessed.</p></article>
         <article class="card"><h3>3. Android client</h3><p class="muted">Permission-based screen capture and a user-controlled interface. Capture must stop when the user stops or revokes permission.</p></article>
-        <article class="card"><h3>4. Computer vision</h3><p class="muted">Planned image processing for chart regions, candles, patterns, and visible indicator values. Not yet available in the current capture foundation.</p></article>
+        <article class="card"><h3>4. Computer vision</h3><p class="muted">A backend-only Gemini chart-crop adapter is implemented for bounded visual observations. It is not connected to Android capture, has not been live-tested, and does not produce predictions or calibrated confidence.</p></article>
         <article class="card"><h3>5. Decision layer</h3><p class="muted">Future BUY / SELL / WAIT-style analysis should include evidence, uncertainty, data freshness, and explicit abstention rules. No order execution.</p></article>
         <article class="card"><h3>6. Evaluation</h3><p class="muted">Backtesting and forward testing with recorded signals, reproducible metrics, and no fabricated accuracy claims.</p></article>
       </div>
@@ -206,6 +207,24 @@
       <div class="actions">
         <a class="button" href="https://github.com/lucijk60-cmd/EO2">Open EO2 repository ↗</a>
         <a class="button secondary" href="https://aistudio.google.com/app/apikey">Google AI Studio ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="documentation">
+    <div class="wrap">
+      <div class="section-head"><h2>Project documentation</h2></div>
+      <div class="grid">
+        <article class="card"><h3><a href="../README.html">Project setup and status</a></h3><p class="muted">Repository overview and getting started.</p></article>
+        <article class="card"><h3><a href="technical-audit.html">Technical audit</a></h3><p class="muted">Compatibility, implementation gaps, and audit findings.</p></article>
+        <article class="card"><h3><a href="architecture.html">Architecture and staged plan</a></h3><p class="muted">System boundaries and incremental development plan.</p></article>
+        <article class="card"><h3><a href="gemini-provider.html">Gemini provider</a></h3><p class="muted">Secret boundary, smoke test, and backend-only chart adapter.</p></article>
+        <article class="card"><h3><a href="installation.html">Installation guide</a></h3><p class="muted">Setup and Termux notes.</p></article>
+        <article class="card"><h3><a href="security.html">Security boundaries</a></h3><p class="muted">Secrets, permissions, and signal-only safeguards.</p></article>
+        <article class="card"><h3><a href="testing-report.html">Testing report</a></h3><p class="muted">Executed tests and outstanding validation.</p></article>
+        <article class="card"><h3><a href="reviewer-response.html">Reviewer response</a></h3><p class="muted">Point-by-point requirements and evidence.</p></article>
+        <article class="card"><h3><a href="android-capture.html">Android capture status</a></h3><p class="muted">Capture lifecycle and untested device scenarios.</p></article>
+        <article class="card"><h3><a href="eurusd-30s-feed.html">EUR/USD 30-second feed</a></h3><p class="muted">Tick source requirements, aggregation gates, and current limitations.</p></article>
       </div>
     </div>
   </section>
